@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Lesson_7_EF_Tracking.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250906141500_init")]
-    partial class init
+    [Migration("20250906151558_UpdateNameLenghtInCategoryTable")]
+    partial class UpdateNameLenghtInCategoryTable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -112,8 +112,8 @@ namespace Lesson_7_EF_Tracking.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
                         .HasDefaultValue("Default");
 
                     b.HasKey("Id");

@@ -1,5 +1,6 @@
 ﻿using Lesson_4_EntityFrameworkCodeFirst.Configurations;
 using Lesson_4_EntityFrameworkCodeFirst.Models;
+using Lesson_4_EntityFrameworkCodeFirst.Models.Base;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
@@ -19,12 +20,30 @@ public class AppDbContext : DbContext
         var connStr = configuration.GetConnectionString("connStr");
 
         // SQL Server üçün istifadə et
-        optionsBuilder.UseSqlServer(connStr);
+        optionsBuilder
+            .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
+            .UseSqlServer(connStr);
 
         base.OnConfiguring(optionsBuilder);
     }
 
-    // Arasdirma NotMapped-in qarsiligi
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        foreach (var item in ChangeTracker.Entries())
+        {
+            if (item.Entity is BaseEntity entity)
+            {
+                if (item.State == EntityState.Added)
+                    entity.CreatedDate = DateTime.Now;
+                else if (item.State == EntityState.Modified)
+                    entity.ModifiedDate = DateTime.Now;
+            }
+        }
+
+        return base.SaveChangesAsync(cancellationToken);
+    }
+
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration<AppUser>(new AppUserConfiguration());

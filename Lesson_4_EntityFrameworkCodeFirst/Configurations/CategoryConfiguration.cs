@@ -10,7 +10,7 @@ class CategoryConfiguration : IEntityTypeConfiguration<Category>
     {
         builder.Property(x => x.Name)
              .IsRequired()
-             .HasMaxLength(10)
+             .HasMaxLength(100)
              .HasDefaultValue("Default");
 
 
