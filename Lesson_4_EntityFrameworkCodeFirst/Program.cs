@@ -6,8 +6,12 @@ class Program
 {
     static void Main(string[] args)
     {
-       var context = new AppDbContext();
-        
+        var context = new AppDbContext();
 
+        foreach (var product in context.Products.ToList())
+        {
+            Console.WriteLine(product.Name);
+
+        }
     }
 }

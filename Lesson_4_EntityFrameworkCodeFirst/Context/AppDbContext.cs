@@ -1,6 +1,7 @@
 ﻿using Lesson_4_EntityFrameworkCodeFirst.Configurations;
 using Lesson_4_EntityFrameworkCodeFirst.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 namespace Lesson_4_EntityFrameworkCodeFirst.Context;
 
@@ -8,8 +9,18 @@ public class AppDbContext : DbContext
 {
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        // optionsBuilder.UseSqlServer("Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=ShopAppDB;Integrated Security=True;Connect Timeout=30;");
-        optionsBuilder.UseSqlServer("Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=ShopAppConfigurationDB;Integrated Security=True;Connect Timeout=30;");
+        // Konfiqurasiya faylını oxuyuruq
+        var configuration = new ConfigurationManager()
+            .SetBasePath(Directory.GetCurrentDirectory())  // cari qovluq
+            .AddJsonFile("appsettings.json")              // json faylını əlavə et
+            .Build();                                     // konfiqurasiyanı qur
+
+        // JSON-dan bağlantı sətrini al
+        var connStr = configuration.GetConnectionString("connStr");
+
+        // SQL Server üçün istifadə et
+        optionsBuilder.UseSqlServer(connStr);
+
         base.OnConfiguring(optionsBuilder);
     }
 
